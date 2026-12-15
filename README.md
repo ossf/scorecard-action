@@ -152,9 +152,12 @@ To verify that the Action is running successfully, click the repository's Action
 ![image](/images/actionconfirm.png)
 
 ### Troubleshooting
-If the run has failed, the most likely reason is an authentication failure. Confirm that the Personal Access Token is saved as an encrypted secret within the same repository (see [Authentication](#authentication)). Also confirm that the PAT is still valid and hasn't expired or been revoked.
+If the run failed, check the failed step in the Actions logs. If you use the default `GITHUB_TOKEN` on a private repository,
+check the [job permissions](#additional-permissions-for-private-repositories).
+If you configured a personal access token (PAT) through `repo_token`, verify that the workflow references the correct
+repository secret and that the token is still valid. See [optional PAT setup](#authentication-with-fine-grained-pat-optional).
 
-If you have a valid PAT saved as an encrypted secret and the run is still failing, confirm that you have not made any changes to the workflow yaml file that affected the syntax. Review the [workflow example](#workflow-example) and reset to the default values if necessary.
+If authentication is configured correctly and the run still fails, compare your workflow syntax and inputs with the [workflow example](#workflow-example).
 
 If the run succeeded but your results didn't update, check the job summary and the run's annotations.
 A warning that the Scorecard API rejected the results usually means the workflow breaks one of the [workflow restrictions](#workflow-restrictions); the annotation includes the API's error message.
